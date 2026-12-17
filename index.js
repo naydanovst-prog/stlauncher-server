@@ -32,12 +32,13 @@ function saveDB(db) {
 
 let db = loadDB();
 
+// Главная страница -> регистрация
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'register.html'));
 });
 
 app.get('/api/stats', (req, res) => {
-  res.json({ users: db.users.length, server: 'NeonMC Auth' });
+  res.json({ users: db.users.length, server: 'StLauncher Auth' });
 });
 
 app.post('/api/register', (req, res) => {
@@ -78,6 +79,7 @@ app.post('/api/register', (req, res) => {
   res.json({ ok: true, uuid: newUser.uuid, username: newUser.username });
 });
 
+// ===== YGGDRASIL =====
 const ygg = express.Router();
 ygg.use(express.json());
 
@@ -85,8 +87,8 @@ app.get('/api/yggdrasil', (req, res) => {
   const host = req.protocol + '://' + req.get('host');
   res.json({
     meta: {
-      serverName: 'NeonMC Auth',
-      implementationName: 'NeonYggdrasil',
+      serverName: 'StLauncher Auth',
+      implementationName: 'StYggdrasil',
       implementationVersion: '1.0.0',
       links: { homepage: host, register: `${host}/` }
     },
@@ -177,4 +179,4 @@ app.use('/api/yggdrasil', ygg);
 app.use('/', ygg);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Neon Auth Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`StLauncher Auth Server running on port ${PORT}`));
