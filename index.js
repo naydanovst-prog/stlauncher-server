@@ -178,5 +178,5 @@ ygg.get('/sessionserver/session/minecraft/profile/:uuid', (req, res) => {
 app.use('/api/yggdrasil', ygg);
 app.use('/', ygg);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`StLauncher Auth Server running on port ${PORT}`));
+const PORT = process.env.APP_PORT || process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => console.log(`StLauncher Auth Server running on port ${PORT}`));
